@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <title>Mini Survivor Roguelite</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="ui-layer" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; pointer-events: none; font-family: 'VT323', monospace; color: white;">
+        <!-- Main Menu -->
+        <div id="main-menu" style="pointer-events: auto; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: url('img/1763807014552-019aab16-e34d-7a5e-abd0-2146a8da8ca8.jpg') center center / cover no-repeat; image-rendering: pixelated; image-rendering: crisp-edges; position: relative;">
+            <!-- Pixel gradient for UI visibility -->
+            <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 40%; background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent); pointer-events: none; z-index: 5;"></div>
+            
+            <!-- Settings Button - Top Left -->
+            <button id="settings-btn" class="pixel-btn" style="position: absolute; top: 30px; left: 30px; padding: 12px 24px; z-index: 10;">
+                ⚙ SETTINGS
+            </button>
+            
+            <!-- Gold Display - Centered -->
+            <div style="position: absolute; top: 260px; left: 50%; transform: translateX(-50%); z-index: 10;">
+                <div id="menu-gold" class="pixel-panel menu-stagger-1" style="padding: 16px 32px; font-size: 32px; color: var(--pixel-yellow-light); font-weight: normal;">💰 GOLD: 0</div>
+            </div>
+            
+            <!-- Upgrade Buttons - Side by Side, Centered -->
+            <div style="position: absolute; top: 350px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 20px;">
+                <button id="upgrade-hp-btn" class="pixel-btn menu-stagger-2" style="padding: 16px 24px; min-width: 220px; text-align: center; animation-delay: 200ms; font-size: 18px;">
+                    <div style="font-size: 1.2em; font-weight: normal; margin-bottom: 6px;">▲ MAX HEALTH</div>
+                    <div style="font-size: 0.9em; opacity: 0.9;">100 GOLD • LEVEL 0</div>
+                </button>
+                
+                <button id="upgrade-dmg-btn" class="pixel-btn menu-stagger-2" style="padding: 16px 24px; min-width: 220px; text-align: center; animation-delay: 250ms; font-size: 18px;">
+                    <div style="font-size: 1.2em; font-weight: normal; margin-bottom: 6px;">⚔ DAMAGE</div>
+                    <div style="font-size: 0.9em; opacity: 0.9;">150 GOLD • LEVEL 0</div>
+                </button>
+            </div>
+            
+            <!-- Bottom-center: START Button -->
+            <button id="start-btn" class="pixel-btn pixel-btn-primary" style="position: absolute; bottom: 120px; left: 50%; transform: translateX(-50%); z-index: 1001; padding: 24px 80px; font-size: 36px; letter-spacing: 4px; pointer-events: auto; opacity: 1 !important; display: block !important;">START GAME</button>
+            
+            <!-- Bottom-Left: Onboarding Checklist -->
+            <div id="onboarding-checklist" style="position: absolute; bottom: 30px; left: 30px; z-index: 10;">
+                <!-- Checklist will be rendered here by JavaScript -->
+            </div>
+            
+            <!-- Bottom: Controls Info -->
+            <div class="pixel-panel-compact menu-stagger-4" style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10; font-size: 18px; padding: 8px 24px;">WASD:MOVE  MOUSE:AIM  1-5:WEAPONS</div>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" style="display: none;">
+            <div class="hud-top-left pixel-panel">
+                <div id="level-display" class="pixel-text-shadow" style="font-size: 24px; margin-bottom: 8px; color: var(--pixel-white);">LVL: 1</div>
+                <div id="xp-bar-container" style="width: 260px; height: 20px; background: var(--pixel-gray-darker); border: var(--pixel-border-width) solid var(--pixel-white); overflow: hidden; position: relative; box-shadow: inset 2px 2px 0 var(--pixel-black); margin-bottom: 12px;">
+                    <div id="xp-bar" style="width: 0%; height: 100%; background: var(--pixel-cyan); transition: width 0.1s steps(10);"></div>
+                </div>
+                <div id="gold-display" class="pixel-text-glow-gold" style="font-size: 22px;">GOLD: 0</div>
+            </div>
+        </div>
+
+        <!-- Upgrade Menu -->
+        <div id="upgrade-menu" style="display: none; pointer-events: auto; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 500; background: rgba(0, 0, 0, 0.9);">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; max-width: 1200px; width: 90%;">
+                <div style="margin-bottom: 40px;">
+                    <div class="pixel-panel pixel-corner" style="display: inline-block; padding: 20px 60px; margin-bottom: 20px;">
+                        <h2 class="pixel-text-glow-blue" style="font-size: 48px; margin: 0; font-weight: normal; letter-spacing: 3px;">LEVEL UP!</h2>
+                    </div>
+                    <p class="pixel-text-shadow" style="font-size: 24px; color: var(--pixel-white); margin-top: 16px;">SELECT POWER-UP</p>
+                </div>
+                <div id="upgrade-options" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <!-- Options injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

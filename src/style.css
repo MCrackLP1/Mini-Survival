@@ -1,0 +1,866 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+  font-family: 'VT323', monospace;
+  line-height: 1.3;
+  font-weight: 400;
+  
+  color-scheme: dark;
+  background: #0a0a0a;
+  
+  font-synthesis: none;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  
+  /* Pixel-Art Color Palette */
+  --pixel-blue-dark: #1e3a8a;
+  --pixel-blue: #3b82f6;
+  --pixel-blue-light: #60a5fa;
+  --pixel-cyan: #06b6d4;
+  --pixel-cyan-light: #22d3ee;
+  
+  --pixel-red-dark: #991b1b;
+  --pixel-red: #dc2626;
+  --pixel-red-light: #f87171;
+  
+  --pixel-green-dark: #166534;
+  --pixel-green: #22c55e;
+  --pixel-green-light: #4ade80;
+  
+  --pixel-yellow-dark: #ca8a04;
+  --pixel-yellow: #eab308;
+  --pixel-yellow-light: #fde047;
+  
+  --pixel-purple: #a855f7;
+  --pixel-purple-light: #c084fc;
+  
+  --pixel-orange: #f97316;
+  --pixel-orange-light: #fb923c;
+  
+  --pixel-gray-darker: #1a1a1a;
+  --pixel-gray-dark: #262626;
+  --pixel-gray: #404040;
+  --pixel-gray-light: #737373;
+  --pixel-gray-lighter: #a3a3a3;
+  
+  --pixel-white: #fafafa;
+  --pixel-black: #0a0a0a;
+  
+  /* Pixel-Art UI Variables */
+  --pixel-border-width: 4px;
+  --pixel-border-thin: 2px;
+  --pixel-spacing-xs: 4px;
+  --pixel-spacing-sm: 8px;
+  --pixel-spacing-md: 12px;
+  --pixel-spacing-lg: 16px;
+  --pixel-spacing-xl: 24px;
+  
+  /* Legacy support (will be phased out) */
+  --primary-color: var(--pixel-blue);
+  --secondary-color: var(--pixel-red);
+  --success-color: var(--pixel-green);
+  --warning-color: var(--pixel-yellow);
+}
+
+* {
+  box-sizing: border-box;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--pixel-black);
+  font-family: 'VT323', monospace;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  position: relative;
+}
+
+canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* ============================================
+   PIXEL-ART UI SYSTEM
+   ============================================ */
+
+/* Pixel Panel System */
+.pixel-panel {
+  background: var(--pixel-gray-dark);
+  border: var(--pixel-border-width) solid var(--pixel-white);
+  box-shadow: 
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-gray),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-black);
+  padding: var(--pixel-spacing-md);
+  position: relative;
+}
+
+.pixel-panel-inset {
+  background: var(--pixel-gray-darker);
+  border: var(--pixel-border-width) solid var(--pixel-gray-dark);
+  box-shadow: 
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-black),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-gray);
+  padding: var(--pixel-spacing-md);
+}
+
+.pixel-panel-raised {
+  background: var(--pixel-gray-dark);
+  border: var(--pixel-border-width) solid var(--pixel-white);
+  box-shadow: 
+    var(--pixel-border-width) var(--pixel-border-width) 0 var(--pixel-black),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-gray-lighter),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-gray);
+  padding: var(--pixel-spacing-md);
+}
+
+/* Pixel Border Variants */
+.pixel-border-thick {
+  border: var(--pixel-border-width) solid var(--pixel-white);
+}
+
+.pixel-border-double {
+  border: var(--pixel-border-width) solid var(--pixel-white);
+  outline: var(--pixel-border-thin) solid var(--pixel-black);
+  outline-offset: calc(var(--pixel-border-thin) * -1);
+}
+
+/* Corner Decorations */
+.pixel-corner::before,
+.pixel-corner::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: var(--pixel-border-width) solid var(--pixel-cyan);
+}
+
+.pixel-corner::before {
+  top: calc(var(--pixel-border-width) * -1);
+  left: calc(var(--pixel-border-width) * -1);
+  border-right: none;
+  border-bottom: none;
+}
+
+.pixel-corner::after {
+  bottom: calc(var(--pixel-border-width) * -1);
+  right: calc(var(--pixel-border-width) * -1);
+  border-left: none;
+  border-top: none;
+}
+
+/* Pixel Button System */
+.pixel-btn {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  padding: var(--pixel-spacing-md) var(--pixel-spacing-xl);
+  background: var(--pixel-gray-dark);
+  border: var(--pixel-border-width) solid var(--pixel-white);
+  color: var(--pixel-white);
+  cursor: pointer;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 
+    var(--pixel-border-width) var(--pixel-border-width) 0 var(--pixel-black),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-gray-lighter),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-black);
+  transition: none;
+}
+
+.pixel-btn:hover {
+  background: var(--pixel-gray);
+  border-color: var(--pixel-cyan);
+  transform: translate(2px, 2px);
+  box-shadow: 
+    2px 2px 0 var(--pixel-black),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-gray-lighter),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-black);
+}
+
+.pixel-btn:active {
+  transform: translate(var(--pixel-border-width), var(--pixel-border-width));
+  box-shadow: 
+    0 0 0 var(--pixel-black),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-black),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-gray-lighter);
+}
+
+.pixel-btn-primary {
+  background: var(--pixel-blue);
+  border-color: var(--pixel-blue-light);
+  color: var(--pixel-white);
+  box-shadow: 
+    var(--pixel-border-width) var(--pixel-border-width) 0 var(--pixel-blue-dark),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-blue-light),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-blue-dark);
+}
+
+.pixel-btn-primary:hover {
+  background: var(--pixel-blue-light);
+  border-color: var(--pixel-cyan-light);
+  transform: translate(2px, 2px);
+  box-shadow: 
+    2px 2px 0 var(--pixel-blue-dark),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-cyan-light),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-blue-dark);
+}
+
+.pixel-btn-success {
+  background: var(--pixel-green);
+  border-color: var(--pixel-green-light);
+  color: var(--pixel-white);
+  box-shadow: 
+    var(--pixel-border-width) var(--pixel-border-width) 0 var(--pixel-green-dark),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-green-light),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-green-dark);
+}
+
+.pixel-btn-success:hover {
+  background: var(--pixel-green-light);
+  border-color: var(--pixel-cyan-light);
+  transform: translate(2px, 2px);
+  box-shadow: 
+    2px 2px 0 var(--pixel-green-dark),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-cyan-light),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-green-dark);
+}
+
+.pixel-btn-danger {
+  background: var(--pixel-red);
+  border-color: var(--pixel-red-light);
+  color: var(--pixel-white);
+  box-shadow: 
+    var(--pixel-border-width) var(--pixel-border-width) 0 var(--pixel-red-dark),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-red-light),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-red-dark);
+}
+
+.pixel-btn-danger:hover {
+  background: var(--pixel-red-light);
+  border-color: var(--pixel-orange);
+  transform: translate(2px, 2px);
+  box-shadow: 
+    2px 2px 0 var(--pixel-red-dark),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-orange),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-red-dark);
+}
+
+/* Legacy button support */
+.btn {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  padding: var(--pixel-spacing-md) var(--pixel-spacing-xl);
+  background: var(--pixel-gray-dark);
+  border: var(--pixel-border-width) solid var(--pixel-white);
+  color: var(--pixel-white);
+  cursor: pointer;
+  text-transform: uppercase;
+  box-shadow: 
+    var(--pixel-border-width) var(--pixel-border-width) 0 var(--pixel-black);
+}
+
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--pixel-black);
+}
+
+.btn-primary {
+  background: var(--pixel-blue);
+  border-color: var(--pixel-blue-light);
+}
+
+.btn-success {
+  background: var(--pixel-green);
+  border-color: var(--pixel-green-light);
+}
+
+/* Pixel Upgrade Card */
+.upgrade-card {
+  position: relative;
+  background: var(--pixel-gray-dark);
+  border: var(--pixel-border-width) solid var(--pixel-gray-light);
+  box-shadow: 
+    var(--pixel-border-width) var(--pixel-border-width) 0 var(--pixel-black),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-gray),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-black);
+  transition: none;
+}
+
+.upgrade-card:hover {
+  border-color: var(--pixel-cyan);
+  transform: translate(2px, 2px);
+  box-shadow: 
+    2px 2px 0 var(--pixel-black),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-gray),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-black);
+}
+
+/* Pixel-Art Animations */
+@keyframes pixelPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes pixelBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pixelSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pixelSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pixelSlideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pixelSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pixelShake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+@keyframes pixelBounce {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-4px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(-2px); }
+}
+
+@keyframes pixelScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pixelFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pixelColorPulse {
+  0%, 100% {
+    border-color: var(--pixel-white);
+  }
+  50% {
+    border-color: var(--pixel-cyan);
+  }
+}
+
+@keyframes countdownPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Legacy animations kept for compatibility */
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleUpFade {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes upgradeCardEntry {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Pixel Text Effects */
+.pixel-text-outline {
+  text-shadow: 
+    -2px -2px 0 var(--pixel-black),
+    2px -2px 0 var(--pixel-black),
+    -2px 2px 0 var(--pixel-black),
+    2px 2px 0 var(--pixel-black),
+    -2px 0 0 var(--pixel-black),
+    2px 0 0 var(--pixel-black),
+    0 -2px 0 var(--pixel-black),
+    0 2px 0 var(--pixel-black);
+}
+
+.pixel-text-shadow {
+  text-shadow: 
+    2px 2px 0 var(--pixel-black);
+}
+
+.pixel-text-glow-blue {
+  color: var(--pixel-cyan-light);
+  text-shadow: 
+    0 0 4px var(--pixel-cyan),
+    2px 2px 0 var(--pixel-black);
+}
+
+.pixel-text-glow-gold {
+  color: var(--pixel-yellow-light);
+  text-shadow: 
+    0 0 4px var(--pixel-yellow),
+    2px 2px 0 var(--pixel-black);
+}
+
+.pixel-text-glow-red {
+  color: var(--pixel-red-light);
+  text-shadow: 
+    0 0 4px var(--pixel-red),
+    2px 2px 0 var(--pixel-black);
+}
+
+/* Animation Helper Classes */
+.menu-stagger-1 {
+  animation: pixelSlideDown 0.3s steps(3) forwards;
+  animation-delay: 100ms;
+  opacity: 0;
+}
+
+.menu-stagger-2 {
+  animation: pixelSlideDown 0.3s steps(3) forwards;
+  animation-delay: 200ms;
+  opacity: 0;
+}
+
+.menu-stagger-3 {
+  animation: pixelScaleIn 0.4s steps(4) forwards;
+  animation-delay: 300ms;
+  opacity: 0;
+}
+
+.menu-stagger-4 {
+  animation: pixelFadeIn 0.3s steps(2) forwards;
+  animation-delay: 400ms;
+  opacity: 0;
+}
+
+/* Override for start button visibility */
+#start-btn {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.pixel-pulse {
+  animation: pixelPulse 2s steps(2) infinite;
+}
+
+.pixel-blink {
+  animation: pixelBlink 1s steps(1) infinite;
+}
+
+.pixel-shake {
+  animation: pixelShake 0.5s steps(10);
+}
+
+.fade-in {
+  animation: pixelFadeIn 0.3s steps(3) forwards;
+}
+
+.fade-out {
+  animation: fadeOut 0.3s steps(3) forwards;
+}
+
+.pulse {
+  animation: pixelPulse 2s steps(2) infinite;
+}
+
+/* HUD Layout System */
+.hud-top-left {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 150;
+}
+
+.hud-top-center {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 150;
+}
+
+.hud-top-right {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 150;
+}
+
+.hud-bottom-center {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 150;
+}
+
+.hud-bottom-left {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 150;
+}
+
+.hud-bottom-right {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 150;
+}
+
+.hud-right-middle {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  z-index: 150;
+}
+
+.hud-left-middle {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  z-index: 200;
+}
+
+/* HUD Panel Styling - Pixel Art */
+.hud-panel {
+  padding: var(--pixel-spacing-md) var(--pixel-spacing-lg);
+  background: var(--pixel-gray-dark);
+  border: var(--pixel-border-width) solid var(--pixel-white);
+  box-shadow: 
+    var(--pixel-border-width) var(--pixel-border-width) 0 var(--pixel-black),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-gray),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-black);
+}
+
+.hud-panel-compact {
+  padding: var(--pixel-spacing-sm) var(--pixel-spacing-md);
+  background: var(--pixel-gray-darker);
+  border: var(--pixel-border-thin) solid var(--pixel-gray-light);
+  box-shadow: 
+    2px 2px 0 var(--pixel-black),
+    inset 1px 1px 0 var(--pixel-gray),
+    inset -1px -1px 0 var(--pixel-black);
+}
+
+/* Ability Icons Layout - Pixel Art */
+.ability-grid {
+  display: flex;
+  gap: var(--pixel-spacing-sm);
+  justify-content: center;
+  align-items: center;
+}
+
+.ability-icon {
+  width: 64px;
+  height: 64px;
+  border: var(--pixel-border-width) solid var(--pixel-white);
+  background: var(--pixel-gray-dark);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    var(--pixel-border-width) var(--pixel-border-width) 0 var(--pixel-black),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-gray),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-black);
+  transition: none;
+  font-family: 'VT323', monospace;
+  color: var(--pixel-white);
+}
+
+.ability-icon:hover {
+  transform: translate(2px, 2px);
+  border-color: var(--pixel-cyan);
+  box-shadow: 
+    2px 2px 0 var(--pixel-black),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-gray),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-black);
+}
+
+.ability-icon.on-cooldown {
+  opacity: 0.6;
+  border-color: var(--pixel-red);
+  background: var(--pixel-gray-darker);
+}
+
+/* Upgrade Icon Styling */
+.upgrade-icon {
+  display: inline-block;
+  width: 64px;
+  height: 64px;
+  line-height: 64px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  border: var(--pixel-border-width) solid var(--pixel-cyan);
+  background: var(--pixel-gray-dark);
+  margin-bottom: 16px;
+  box-shadow: 
+    var(--pixel-border-width) var(--pixel-border-width) 0 var(--pixel-black),
+    inset var(--pixel-border-thin) var(--pixel-border-thin) 0 var(--pixel-cyan),
+    inset calc(var(--pixel-border-thin) * -1) calc(var(--pixel-border-thin) * -1) 0 var(--pixel-black);
+  color: var(--pixel-cyan-light);
+}
+
+/* Text Styles - Pixel Art */
+.text-shadow-sm {
+  text-shadow: 1px 1px 0 var(--pixel-black);
+}
+
+.text-shadow-md {
+  text-shadow: 2px 2px 0 var(--pixel-black);
+}
+
+.text-shadow-lg {
+  text-shadow: 3px 3px 0 var(--pixel-black);
+}
+
+.text-glow-blue {
+  color: var(--pixel-cyan-light);
+  text-shadow: 
+    0 0 4px var(--pixel-cyan),
+    2px 2px 0 var(--pixel-black);
+}
+
+.text-glow-gold {
+  color: var(--pixel-yellow-light);
+  text-shadow: 
+    0 0 4px var(--pixel-yellow),
+    2px 2px 0 var(--pixel-black);
+}
+
+.text-glow-red {
+  color: var(--pixel-red-light);
+  text-shadow: 
+    0 0 4px var(--pixel-red),
+    2px 2px 0 var(--pixel-black);
+}
+
+/* Shortcuts Panel Styling */
+.shortcut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+}
+
+.shortcut-item .key {
+  display: inline-block;
+  min-width: 60px;
+  padding: 4px 8px;
+  background: var(--pixel-gray-dark);
+  border: 2px solid var(--pixel-gray-light);
+  text-align: center;
+  color: var(--pixel-cyan-light);
+  font-weight: bold;
+}
+
+.shortcut-item .desc {
+  color: var(--pixel-gray-lighter);
+}
+
+/* Game Over UI Styling */
+.stat-box {
+  padding: 12px;
+  background: var(--pixel-gray-dark);
+  border: 2px solid var(--pixel-gray-light);
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 16px;
+  color: var(--pixel-gray-lighter);
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+/* Settings UI Styling */
+.settings-section {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--pixel-gray-darker);
+  border: 2px solid var(--pixel-gray);
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: var(--pixel-white);
+}
+
+.setting-item label {
+  flex: 1;
+}
+
+.setting-item input[type="range"] {
+  flex: 2;
+  margin: 0 12px;
+}
+
+.setting-item select {
+  padding: 4px 8px;
+  background: var(--pixel-gray-dark);
+  border: 2px solid var(--pixel-gray-light);
+  color: var(--pixel-white);
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+}
+
+.setting-item input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
